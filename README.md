@@ -1,79 +1,36 @@
-# SIOT Web Flasher
+# S-IoT Web Flasher
 
-<div align="center">
-  <h3>Instalação de firmware e monitoramento serial para ESP32/ESP8266 via navegador web</h3>
-</div>
+<img src=".github/flasher.webp" alt="The flasher page: buttons to connect the board and start, the baud rate, and a terminal below" width="100%" />
 
-## Sobre o Projeto
+**[Open it](https://siot-web-flasher.vercel.app)** · Install firmware on an ESP32 or ESP8266 and read its serial output from the browser. There is nothing to install on the computer: the page talks to the board through [Web Serial](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API).
 
-O SIOT Web Flasher é um projeto de pesquisa desenvolvido para a [Engenharia do Futuro](https://engenhariadofuturo.com.br/) como parte da plataforma [SIOT - Seu IoT](http://seuiot.com.br/). Esta aplicação web permite instalar firmwares e monitorar a comunicação serial de microcontroladores ESP32/ESP8266 diretamente pelo navegador, sem necessidade de instalação de softwares adicionais.
+I made it as a research project at [Engenharia do Futuro](https://engenhariadofuturo.com.br/), for the SIOT (Seu IoT) platform.
 
-## Funcionalidades Principais
+## Using it
 
-- **Gravação de Firmware**: Instalação de firmware em dispositivos ESP diretamente pelo navegador
-- **Monitor Serial**: Visualização e envio de comandos pela porta serial
-- **Compatibilidade com Web Serial API**: Funciona em navegadores modernos com suporte à Web Serial API
-- **Terminal com Suporte ANSI**: Visualização de logs coloridos com interpretação de códigos ANSI
-- **Interface Intuitiva**: Design moderno e responsivo utilizando Material UI
-- **check_coms.cmd**: Script para verificar portas seriais disponíveis no Windows
+You need Chrome, Edge or another Chromium browser on a computer. Firefox and Safari do not have Web Serial.
 
-## Requisitos de Sistema
+1. Plug the board in with a USB cable that carries data. If no port shows up, install the driver of its USB chip.
+2. Open [the installer](https://siot-web-flasher.vercel.app/install), choose your `.bin` file and start.
+3. When it finishes, connect again to follow the log.
 
-- **Navegador**: Google Chrome 89+ ou Microsoft Edge 89+ (com Web Serial API habilitada)
-- **Dispositivos Compatíveis**: ESP32 e ESP8266
-- **Sistemas Operacionais**: Windows, macOS, Linux
+To only read or write on the serial port, use the **Serial Monitor** tab of the first page. It understands ANSI colors.
 
-## Como Usar
-
-1. **Conecte o dispositivo ESP** ao seu computador via cabo USB
-2. **Acesse a aplicação** pelo navegador
-3. **Selecione a função desejada**:
-   - **Web Flasher**: Para instalar firmware
-   - **Serial Monitor**: Para monitorar a comunicação serial
-4. **Para flashear um dispositivo**:
-   - Clique em "Conectar Dispositivo" e selecione a porta serial
-   - Escolha a versão do firmware desejada (este projeto inclui nenhum firmware específico, mas você pode colocar seu proprio na pasta `firmwares` e atualizar a variável `availableFirmwares` no `src\pages\WebFlasherPage\WebFlasherPage.tsx`)
-   - Configure o endereço de flash (normalmente 0x1000 ou 0x000)
-   - Clique em "Iniciar Flash"
-5. **Para usar o monitor serial**:
-   - Conecte o dispositivo
-   - Selecione o baud rate adequado
-   - Clique em "Iniciar Leitura"
-
-## Desenvolvimento
-
-Este projeto utiliza:
-
-- **React 19** com TypeScript
-- **Material UI 7** para interface de usuário
-- **esptool-js** para comunicação com dispositivos ESP
-- **web-serial-polyfill** para usar polyfill se a API Web Serial nativa não estiver disponível
-
-### Instalação para Desenvolvimento
+## Running it
 
 ```bash
-# Clone o repositório
-git clone https://github.com/LucasHenriqueDiniz/siot-web-flasher.git
-
-# Entre no diretório
-cd siot-web-flasher
-
-# Instale as dependências
 npm install
-
-# Inicie o servidor de desenvolvimento
 npm start
 ```
 
-## Limitações
+The first page can also offer firmware from a list. It comes without any: put your files in `public/firmwares/` and list them in `availableFirmwares`, in [`WebFlasherPage.tsx`](src/pages/WebFlasherPage.tsx).
 
-- Funciona apenas em navegadores com suporte à Web Serial API (Chrome, Edge, Brave, etc.)
-- Alguns sistemas operacionais podem necessitar de drivers específicos para os adaptadores USB-Serial
+On Windows, `check_coms.cmd` shows the serial ports as they come and go.
 
-## Licença
+## How it was made
 
-Este projeto está licenciado sob a Licença Apache 2.0 - veja o arquivo [LICENSE](LICENSE) para detalhes.
+React and TypeScript with Material UI. [esptool-js](https://github.com/espressif/esptool-js), from Espressif, does the writing: [`flashService.ts`](src/services/flashService.ts) drives it, and [`flashReadService.ts`](src/services/flashReadService.ts) reads the port.
 
-## Créditos
+## License
 
-Inspirado por [esptool-js](https://github.com/espressif/esptool-js)
+[Apache 2.0](LICENSE)
